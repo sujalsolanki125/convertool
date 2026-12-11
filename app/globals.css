@@ -2069,6 +2069,107 @@ header {
     }
 }
 
+.pdf-fallback-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(5, 8, 24, 0.58);
+    backdrop-filter: blur(12px) saturate(125%);
+    -webkit-backdrop-filter: blur(12px) saturate(125%);
+    animation: progressFadeIn 0.2s ease-out;
+}
+
+.pdf-fallback-card {
+    position: relative;
+    width: min(440px, 100%);
+    padding: 36px 32px 32px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 26px;
+    background:
+        linear-gradient(145deg, rgba(173, 159, 221, 0.24), rgba(83, 115, 184, 0.2)),
+        rgba(23, 30, 62, 0.52);
+    box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(42px) saturate(180%);
+    -webkit-backdrop-filter: blur(42px) saturate(180%);
+    color: #fff;
+    text-align: center;
+    animation: progressCardIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pdf-fallback-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 4px;
+    border-radius: 12px;
+}
+
+.pdf-fallback-icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+    place-items: center;
+    border: 1px solid rgba(102, 228, 255, 0.38);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(102, 228, 255, 0.24), rgba(217, 70, 239, 0.3));
+    box-shadow: 0 8px 26px rgba(102, 228, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.pdf-fallback-eyebrow {
+    margin: 0 0 8px;
+    color: var(--primary-color);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.pdf-fallback-card h2 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.pdf-fallback-description {
+    max-width: 340px;
+    margin: 0 auto 24px;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.pdf-fallback-action {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 15px;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .pdf-fallback-backdrop {
+        padding: 18px;
+    }
+
+    .pdf-fallback-card {
+        padding: 34px 22px 24px;
+        border-radius: 22px;
+    }
+}
+
 .pdf-print-document {
     display: none;
 }
@@ -2128,9 +2229,8 @@ header {
         display: block !important;
         min-height: 0 !important;
         margin: 0 0 24pt !important;
-        padding: 0 0 12pt !important;
+        padding: 0 !important;
         border: 0 !important;
-        border-bottom: 1px solid #d5dae3 !important;
         border-radius: 0 !important;
         background: #fff !important;
         box-shadow: none !important;
@@ -2145,9 +2245,48 @@ header {
     }
 
     .pdf-print-header p {
-        margin: 4pt 0 !important;
+        margin: 4pt 0 12pt !important;
         color: #595959 !important;
-        font-size: 10pt !important;
+        font-size: 9.5pt !important;
+    }
+
+    .pdf-print-header p:first-of-type {
+        margin: 6pt 0 2pt !important;
+        font-size: 12pt !important;
+        font-style: italic;
+    }
+
+    .pdf-print-content .katex {
+        font-size: 1.08em !important;
+        line-height: 1.2 !important;
+    }
+
+    .pdf-print-content .katex-display {
+        margin: 10px 0 !important;
+        padding: 0 !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .pdf-print-content .katex-display-wrapper {
+        margin: 14px 8px !important;
+        padding: 12px 10px !important;
+        overflow-x: auto;
+        text-align: center;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .pdf-print-styled.pdf-print-color .pdf-print-content .katex-display-wrapper {
+        background: #fafcff !important;
+        border: 1px solid #d5e3f0 !important;
+    }
+
+    .pdf-print-styled.pdf-print-bw .pdf-print-content .katex-display-wrapper {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
     }
 
     .pdf-print-content h1,

@@ -53,7 +53,7 @@ export default function ExportButtons({
   })
   const [selectedFormat, setSelectedFormat] = useState<'pdf' | 'docx' | 'html'>('pdf')
   const [exportMessage, setExportMessage] = useState('Compiling your document...')
-  const [pdfExportError, setPdfExportError] = useState('')
+  const [showPrintFallback, setShowPrintFallback] = useState(false)
   const isExporting = loadingState.html || loadingState.docx || loadingState.pdf
   const exportingFormat = loadingState.pdf ? 'PDF' : loadingState.docx ? 'DOCX' : 'HTML'
   const printableContent = editedPreviewHTML?.trim() || html
@@ -93,6 +93,23 @@ export default function ExportButtons({
       window.removeEventListener('keydown', closeOnEscape)
     }
   }, [isOpen, onClose])
+
+  useEffect(() => {
+    if (!showPrintFallback) return
+
+    const previousOverflow = document.body.style.overflow
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowPrintFallback(false)
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', closeOnEscape)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [showPrintFallback])
 
   const exportToHTML = async () => {
     // Use edited preview HTML if available, otherwise use markdown
@@ -193,7 +210,7 @@ export default function ExportButtons({
       return
     }
 
-    setPdfExportError('')
+    setShowPrintFallback(false)
     setLoadingState(prev => ({ ...prev, pdf: true }))
     try {
       const response = await fetch('/api/export/pdf', {
@@ -227,7 +244,8 @@ export default function ExportButtons({
       window.URL.revokeObjectURL(url)
     } catch (error) {
       console.error('PDF export failed:', error)
-      setPdfExportError('Automatic PDF export failed. You can still print the document and choose “Save as PDF”.')
+      onClose()
+      setShowPrintFallback(true)
     } finally {
       setLoadingState(prev => ({ ...prev, pdf: false }))
     }
@@ -235,11 +253,11 @@ export default function ExportButtons({
 
   const printPDFFallback = () => {
     if (!printableContent.trim()) {
-      setPdfExportError('The document preview is not ready to print. Please try again in a moment.')
       return
     }
 
     window.print()
+    setShowPrintFallback(false)
   }
 
   const exportSelectedFormat = () => {
@@ -349,15 +367,35 @@ export default function ExportButtons({
                 <img className="button-icon" src="/copy-formatted.svg" alt="" aria-hidden="true" /> Copy Formatted
               </button>
             </div>
-            {pdfExportError && (
-              <div className="pdf-fallback-message" role="alert">
-                <p>{pdfExportError}</p>
-                <p>Page numbers and paper settings depend on your browser’s print dialog.</p>
-                <button type="button" onClick={printPDFFallback} className="btn btn-primary">
-                  Print / Save as PDF
-                </button>
-              </div>
-            )}
+          </section>
+        </div>
+      )}
+      {showPrintFallback && (
+        <div className="pdf-fallback-backdrop" onMouseDown={() => setShowPrintFallback(false)}>
+          <section
+            className="pdf-fallback-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pdfFallbackTitle"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="btn btn-secondary pdf-fallback-close"
+              onClick={() => setShowPrintFallback(false)}
+              aria-label="Close PDF export dialog"
+            >
+              ×
+            </button>
+            <div className="pdf-fallback-icon" aria-hidden="true">PDF</div>
+            <p className="pdf-fallback-eyebrow">Ready to export</p>
+            <h2 id="pdfFallbackTitle">Export your PDF</h2>
+            <p className="pdf-fallback-description">
+              Click the button below to export your PDF. In the print dialog, choose “Save as PDF”.
+            </p>
+            <button type="button" onClick={printPDFFallback} className="btn btn-primary pdf-fallback-action">
+              <img className="button-icon" src="/export.svg" alt="" aria-hidden="true" /> Export PDF
+            </button>
           </section>
         </div>
       )}

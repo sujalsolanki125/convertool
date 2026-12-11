@@ -83,7 +83,7 @@ AGENT-SETUP.md             Original setup and dependency reference
 - Uses A4 print sizing and print-specific equation/page-break rules.
 - Supports color/BW themes, styling, TOC, and optional page numbers.
 - Displays title, author, date, and `Built by Converto Tool` footer.
-- If automatic generation fails, the export panel offers browser printing of the rendered preview. Users can choose “Save as PDF”; page numbers and paper settings are controlled by the browser.
+- If automatic generation fails, a centered glass-style dialog offers browser printing of the rendered preview. Users can choose “Save as PDF”; page numbers and paper settings are controlled by the browser.
 
 ## Document Options
 

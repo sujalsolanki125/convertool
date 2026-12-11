@@ -132,7 +132,7 @@ PDF details:
 - Title, author, and date header.
 - `Built by Converto Tool` footer on every page.
 - Display math and page-block avoidance rules.
-- If the PDF API fails, the export UI offers a browser-print fallback using the rendered preview. The user chooses “Save as PDF”; page numbering and paper settings are controlled by the browser.
+- If the PDF API fails, a centered glass-style dialog offers a browser-print fallback using the rendered preview. The user chooses “Save as PDF”; page numbering and paper settings are controlled by the browser.
 
 ## HTML Export
 
