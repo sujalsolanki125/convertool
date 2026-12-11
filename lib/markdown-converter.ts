@@ -53,6 +53,7 @@ function preprocessMath(markdown: string) {
   markdown = markdown.replace(/\\\((.*?)\\\)/g, (_, eq) => `$${eq}$`)
 
   // ChatGPT clipboard text can escape every LaTeX backslash.
+  markdown = markdown.replace(/\\{2,},/g, '\\,')
   markdown = markdown.replace(/\\\\(?=[a-zA-Z]+)/g, '\\')
   markdown = markdown.replace(/\(\s+(\\[a-zA-Z]+[^)]*?)\s+\)/g, (_, eq) => `$${eq.trim()}$`)
 
