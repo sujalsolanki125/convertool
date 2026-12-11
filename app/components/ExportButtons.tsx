@@ -407,7 +407,7 @@ export default function ExportButtons({
             <p>{new Date().toLocaleDateString()}</p>
           </header>
           <div className="pdf-print-content" dangerouslySetInnerHTML={{ __html: printableContent }} />
-          <footer className="pdf-print-footer">Built by Converto Tool</footer>
+          <footer className="pdf-print-footer">Created with Converto</footer>
         </article>
       )}
       <div className="mobile-action-bar">

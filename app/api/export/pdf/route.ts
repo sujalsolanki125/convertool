@@ -134,7 +134,7 @@ export async function POST(request: NextRequest) {
       preferCSSPageSize: true,
       displayHeaderFooter: true,
       headerTemplate: '<span></span>',
-      footerTemplate: `<div style="font-size:9px;width:100%;text-align:center;color:#667085"><div style="margin-bottom:2px">Built by Converto Tool</div>${options.pageNumbers !== false ? '<span class="pageNumber"></span> / <span class="totalPages"></span>' : ''}</div>`,
+      footerTemplate: `<div style="font-size:9px;width:100%;text-align:center;color:#667085"><div style="margin-bottom:2px">Created with Converto</div>${options.pageNumbers !== false ? '<span class="pageNumber"></span> / <span class="totalPages"></span>' : ''}</div>`,
       margin: { top: '16mm', right: '7mm', bottom: '16mm', left: '7mm' },
     })
 

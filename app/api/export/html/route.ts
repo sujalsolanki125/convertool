@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
   <title>${String(title).replace(/[<>&"']/g, '')}</title>
   <style>${styles}</style>
 </head>
-<body><header class="export-header"><h1>${String(title).replace(/[<>&"']/g, '')}</h1>${author ? `<p class="export-author">By ${String(author).replace(/[<>&"']/g, '')}</p>` : ''}${date ? `<p class="export-date">${String(date).replace(/[<>&"']/g, '')}</p>` : ''}</header>${bodyHtml}<footer class="export-footer">Built by Converto Tool</footer></body>
+<body><header class="export-header"><h1>${String(title).replace(/[<>&"']/g, '')}</h1>${author ? `<p class="export-author">By ${String(author).replace(/[<>&"']/g, '')}</p>` : ''}${date ? `<p class="export-date">${String(date).replace(/[<>&"']/g, '')}</p>` : ''}</header>${bodyHtml}<footer class="export-footer">Created with Converto</footer></body>
 </html>`
 
     return new NextResponse(document, {

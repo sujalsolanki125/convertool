@@ -65,7 +65,7 @@ AGENT-SETUP.md             Original setup and dependency reference
 - Endpoint: `POST /api/export/html`
 - Converts Markdown unless `options.isPreEditedHTML` is true.
 - Supports optional styling and a generated heading-based table of contents.
-- Adds title, author, date, and `Built by Converto Tool` footer.
+- Adds title, author, date, and `Created with Converto` footer.
 
 ### DOCX
 
@@ -73,7 +73,7 @@ AGENT-SETUP.md             Original setup and dependency reference
 - Uses `lib/docx-generator.ts` to build a real DOCX ZIP package.
 - DOCX equations use KaTeX MathML converted to Word OMML, not SVG equation images.
 - Supports title, author, date, color/BW theme, page numbers, styling, and TOC fields.
-- Footer always contains `Built by Converto Tool`; page numbers are optional.
+- Footer always contains `Created with Converto`; page numbers are optional.
 
 ### PDF
 
@@ -82,7 +82,7 @@ AGENT-SETUP.md             Original setup and dependency reference
 - Embeds KaTeX CSS and font assets into the generated HTML.
 - Uses A4 print sizing and print-specific equation/page-break rules.
 - Supports color/BW themes, styling, TOC, and optional page numbers.
-- Displays title, author, date, and `Built by Converto Tool` footer.
+- Displays title, author, date, and `Created with Converto` footer.
 - If automatic generation fails, a centered glass-style dialog offers browser printing of the rendered preview. Users can choose “Save as PDF”; page numbers and paper settings are controlled by the browser.
 
 ## Document Options

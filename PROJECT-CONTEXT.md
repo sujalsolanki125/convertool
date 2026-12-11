@@ -99,7 +99,7 @@ Key capabilities:
 - Optional page numbering.
 - Optional TOC field.
 - Title, author, and date header block.
-- `Built by Converto Tool` footer.
+- `Created with Converto` footer.
 
 Known DOCX implementation boundaries:
 
@@ -130,7 +130,7 @@ PDF details:
 - Optional TOC.
 - Optional page numbering.
 - Title, author, and date header.
-- `Built by Converto Tool` footer on every page.
+- `Created with Converto` footer on every page.
 - Display math and page-block avoidance rules.
 - If the PDF API fails, a centered glass-style dialog offers a browser-print fallback using the rendered preview. The user chooses “Save as PDF”; page numbering and paper settings are controlled by the browser.
 
