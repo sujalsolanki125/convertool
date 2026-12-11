@@ -2068,3 +2068,187 @@ header {
         font-size: 16px;
     }
 }
+
+.pdf-print-document {
+    display: none;
+}
+
+@page {
+    size: A4;
+    margin: 18mm 12mm;
+}
+
+@media print {
+    html,
+    body {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
+        color: #111 !important;
+    }
+
+    body::before {
+        display: none !important;
+    }
+
+    .container {
+        display: block !important;
+        width: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .container > *:not(.pdf-print-document) {
+        display: none !important;
+    }
+
+    .container > .pdf-print-document {
+        display: block !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        color: #172033 !important;
+        font-family: Arial, sans-serif !important;
+        font-size: 11pt !important;
+        line-height: 1.55 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .pdf-print-header {
+        display: block !important;
+        min-height: 0 !important;
+        margin: 0 0 24pt !important;
+        padding: 0 0 12pt !important;
+        border: 0 !important;
+        border-bottom: 1px solid #d5dae3 !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        text-align: center;
+    }
+
+    .pdf-print-header h1 {
+        margin: 0 0 8pt !important;
+        color: #111 !important;
+        font-size: 24pt !important;
+        line-height: 1.15 !important;
+    }
+
+    .pdf-print-header p {
+        margin: 4pt 0 !important;
+        color: #595959 !important;
+        font-size: 10pt !important;
+    }
+
+    .pdf-print-content h1,
+    .pdf-print-content h2,
+    .pdf-print-content h3,
+    .pdf-print-content h4,
+    .pdf-print-content h5,
+    .pdf-print-content h6 {
+        break-after: avoid-page;
+        page-break-after: avoid;
+        color: #111;
+    }
+
+    .pdf-print-content p,
+    .pdf-print-content li,
+    .pdf-print-content blockquote,
+    .pdf-print-content table,
+    .pdf-print-content pre,
+    .pdf-print-content .katex-display-wrapper {
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+    }
+
+    .pdf-print-content table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .pdf-print-content th,
+    .pdf-print-content td {
+        padding: 7pt 8pt;
+        border: 1px solid #d5dae3;
+    }
+
+    .pdf-print-content th {
+        background: #eaf2f8;
+        color: #172033;
+    }
+
+    .pdf-print-content pre {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        background: #f4f6f8;
+    }
+
+    .pdf-print-content img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    .pdf-print-content .katex,
+    .pdf-print-content .katex * {
+        color: #172033 !important;
+    }
+
+    .pdf-print-content .katex-display {
+        overflow: visible;
+    }
+
+    .pdf-print-footer {
+        display: block !important;
+        margin-top: 24pt !important;
+        padding-top: 8pt !important;
+        border: 0 !important;
+        border-top: 1px solid #d5dae3 !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        color: #667085 !important;
+        font-size: 9pt !important;
+        text-align: center;
+        box-shadow: none !important;
+    }
+
+    .pdf-print-bw .pdf-print-content h1,
+    .pdf-print-bw .pdf-print-content h2,
+    .pdf-print-bw .pdf-print-content h3,
+    .pdf-print-bw .pdf-print-content h4,
+    .pdf-print-bw .pdf-print-content h5,
+    .pdf-print-bw .pdf-print-content h6,
+    .pdf-print-bw .pdf-print-content .katex,
+    .pdf-print-bw .pdf-print-content .katex * {
+        color: #111 !important;
+    }
+
+    .pdf-print-bw .pdf-print-content th {
+        background: #eee !important;
+    }
+
+    .pdf-print-styled.pdf-print-color .pdf-print-header h1,
+    .pdf-print-styled.pdf-print-color .pdf-print-content h1,
+    .pdf-print-styled.pdf-print-color .pdf-print-content h2,
+    .pdf-print-styled.pdf-print-color .pdf-print-content h3,
+    .pdf-print-styled.pdf-print-color .pdf-print-content h4,
+    .pdf-print-styled.pdf-print-color .pdf-print-content h5,
+    .pdf-print-styled.pdf-print-color .pdf-print-content h6 {
+        color: #1f4d78 !important;
+    }
+
+    .pdf-print-bw .pdf-print-content pre,
+    .pdf-print-bw .pdf-print-content code {
+        background: #f3f3f3 !important;
+        color: #111 !important;
+    }
+}

@@ -53,8 +53,10 @@ export default function ExportButtons({
   })
   const [selectedFormat, setSelectedFormat] = useState<'pdf' | 'docx' | 'html'>('pdf')
   const [exportMessage, setExportMessage] = useState('Compiling your document...')
+  const [pdfExportError, setPdfExportError] = useState('')
   const isExporting = loadingState.html || loadingState.docx || loadingState.pdf
   const exportingFormat = loadingState.pdf ? 'PDF' : loadingState.docx ? 'DOCX' : 'HTML'
+  const printableContent = editedPreviewHTML?.trim() || html
 
   useEffect(() => {
     if (!isExporting) return
@@ -191,6 +193,7 @@ export default function ExportButtons({
       return
     }
 
+    setPdfExportError('')
     setLoadingState(prev => ({ ...prev, pdf: true }))
     try {
       const response = await fetch('/api/export/pdf', {
@@ -210,7 +213,10 @@ export default function ExportButtons({
         })
       })
 
-      if (!response.ok) throw new Error('Export failed')
+      if (!response.ok) {
+        const result = await response.json().catch(() => null)
+        throw new Error(result?.error || `PDF export failed (${response.status})`)
+      }
 
       const blob = await response.blob()
       const url = window.URL.createObjectURL(blob)
@@ -220,10 +226,20 @@ export default function ExportButtons({
       a.click()
       window.URL.revokeObjectURL(url)
     } catch (error) {
-      alert('Export failed: ' + (error as Error).message)
+      console.error('PDF export failed:', error)
+      setPdfExportError('Automatic PDF export failed. You can still print the document and choose “Save as PDF”.')
     } finally {
       setLoadingState(prev => ({ ...prev, pdf: false }))
     }
+  }
+
+  const printPDFFallback = () => {
+    if (!printableContent.trim()) {
+      setPdfExportError('The document preview is not ready to print. Please try again in a moment.')
+      return
+    }
+
+    window.print()
   }
 
   const exportSelectedFormat = () => {
@@ -333,8 +349,28 @@ export default function ExportButtons({
                 <img className="button-icon" src="/copy-formatted.svg" alt="" aria-hidden="true" /> Copy Formatted
               </button>
             </div>
+            {pdfExportError && (
+              <div className="pdf-fallback-message" role="alert">
+                <p>{pdfExportError}</p>
+                <p>Page numbers and paper settings depend on your browser’s print dialog.</p>
+                <button type="button" onClick={printPDFFallback} className="btn btn-primary">
+                  Print / Save as PDF
+                </button>
+              </div>
+            )}
           </section>
         </div>
+      )}
+      {printableContent.trim() && (
+        <article className={`pdf-print-document ${pdfTheme === 'bw' ? 'pdf-print-bw' : 'pdf-print-color'}${includeStyling ? ' pdf-print-styled' : ''}`}>
+          <header className="pdf-print-header">
+            <h1>{sanitizeName(exportName)}</h1>
+            <p>By Converto User</p>
+            <p>{new Date().toLocaleDateString()}</p>
+          </header>
+          <div className="pdf-print-content" dangerouslySetInnerHTML={{ __html: printableContent }} />
+          <footer className="pdf-print-footer">Built by Converto Tool</footer>
+        </article>
       )}
       <div className="mobile-action-bar">
         <button type="button" onClick={onCopy} className="btn btn-export btn-copy">
